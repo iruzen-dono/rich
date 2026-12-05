@@ -247,6 +247,19 @@ def test_zwj():
     assert cell_len("1\u200d2") == 1
 
 
+def test_zwj_at_start() -> None:
+    """Regression test for https://github.com/Textualize/rich/issues/4270"""
+    # A leading ZWJ has nothing to join, so it must not swallow the next character
+    assert cell_len("\u200d9") == 1
+    assert cell_len("\u200d👩") == 2
+    assert cell_len("\u200d👩xxxxxxxx") == 10
+    assert cell_len("\u200d") == 0
+    assert cell_len("\u200d\u200d") == 0
+    assert cells.set_cell_size("\u200d9", 3) == "\u200d9  "
+    for text in ("\u200d9", "\u200d👩", "\u200d👩xxxxxxxx"):
+        assert cell_len(text) == split_graphemes(text)[1]
+
+
 def test_non_printable():
     """Non printable characters should report a width of 0."""
     for ordinal in range(31):

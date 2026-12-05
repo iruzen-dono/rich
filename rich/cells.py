@@ -145,7 +145,8 @@ def _cell_len(text: str, unicode_version: str) -> int:
         character = text[index]
         if character in SPECIAL:
             if character == "\u200d":
-                index += 1
+                if index:
+                    index += 1
             elif last_measured_character:
                 total_width += last_measured_character in cell_table.narrow_to_wide
                 last_measured_character = None

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Unreleased
 
+### Fixed
+
+- Fixed `cell_len` undercounting strings that start with a zero-width joiner https://github.com/Textualize/rich/issues/4270
+
 ### Changed
 
 - Dropped support for Python 3.9
